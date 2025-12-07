@@ -1,0 +1,310 @@
+<!-- templates/search_emails.html -->
+{% extends 'base.html' %}
+
+{% block page_title %}Search Emails{% endblock %}
+
+{% block content_actions %}
+<!-- Action buttons for the search page -->
+<button class="action-button primary" id="clearSearchButton">
+    <i class="fas fa-eraser"></i> Clear Search
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="search-emails-container">
+    <!-- Introduction Card -->
+    <div class="dashboard-card">
+        <div class="card-header">
+            <h3>Natural Language Email Search</h3>
+        </div>
+        <div class="card-body">
+            <p class="fetch-description">
+                Search your emails using natural language queries! Our system uses Qwen 2.5 AI model to understand your search intent and find relevant emails.
+                Try queries like "Find emails from last week about project updates" or "Show me important emails from John about deadlines".
+            </p>
+            
+            <!-- Search Form -->
+            <form action="{{ url_for('search_emails_route') }}" method="post" class="search-form">
+                <div class="search-input-container">
+                    <input type="text" name="query" id="searchQuery" class="form-input" placeholder="Type your search query here..." required>
+                    <button type="submit" class="action-button primary">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+                
+                <div class="search-examples">
+                    <h4>Example Queries:</h4>
+                    <div class="example-queries">
+                        <span class="example-query">Find invoices from last month</span>
+                        <span class="example-query">Show emails about project deadlines</span>
+                        <span class="example-query">Important emails from Sarah</span>
+                        <span class="example-query">Emails with attachments about budget</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    {% if message %}
+    <div class="section-title" id="searchResultsTitle">{{ message }}</div>
+    {% endif %}
+
+    {% if results %}
+    <div class="email-list search-results">
+        {% for email in results %}
+        <div class="email-card search-result">
+            <div class="email-header">
+                <div class="email-meta">
+                    <div class="sender">{{ email.sender }}</div>
+                    <div class="date">{{ email.date }}</div>
+                </div>
+                <div class="subject">{{ email.subject }}</div>
+            </div>
+            <div class="search-result-actions">
+                <button class="action-button secondary view-email-btn" data-id="{{ email.id }}">
+                    <i class="fas fa-eye"></i> View Full Email
+                </button>
+                <button class="action-button secondary reply-email-btn" data-id="{{ email.id }}">
+                    <i class="fas fa-reply"></i> Reply
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    {% if request.method == 'POST' %}
+    <div class="no-results">
+        <div class="no-results-card">
+            <i class="fas fa-search"></i>
+            <h3>No matching emails found</h3>
+            <p>Try adjusting your search query or using different keywords.</p>
+        </div>
+    </div>
+    {% endif %}
+    {% endif %}
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Clear search button functionality
+        const clearSearchButton = document.getElementById('clearSearchButton');
+        if (clearSearchButton) {
+            clearSearchButton.addEventListener('click', function() {
+                document.getElementById('searchQuery').value = '';
+                
+                // Hide results if any
+                const resultsTitle = document.getElementById('searchResultsTitle');
+                const searchResults = document.querySelector('.search-results');
+                const noResults = document.querySelector('.no-results');
+                
+                if (resultsTitle) resultsTitle.style.display = 'none';
+                if (searchResults) searchResults.style.display = 'none';
+                if (noResults) noResults.style.display = 'none';
+            });
+        }
+        
+        // Example query click functionality
+        const exampleQueries = document.querySelectorAll('.example-query');
+        exampleQueries.forEach(query => {
+            query.addEventListener('click', function() {
+                document.getElementById('searchQuery').value = this.textContent;
+            });
+        });
+        
+        // View email button functionality
+        const viewEmailBtns = document.querySelectorAll('.view-email-btn');
+        viewEmailBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const emailId = this.getAttribute('data-id');
+                // Redirect to email view or show modal
+                alert(`View email with ID: ${email_Id}`);
+                // You can replace this with actual functionality
+            });
+        });
+        
+        // Reply email button functionality
+        const replyEmailBtns = document.querySelectorAll('.reply-email-btn');
+        replyEmailBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const emailId = this.getAttribute('data-id');
+                // Redirect to reply form or show modal
+                alert(`Reply to email with ID: ${emailId}`);
+                // You can replace this with actual functionality
+            });
+        });
+    });
+
+    //  add this code in sumit system 
+    // Replace the existing JavaScript in search_emails.html with this updated version
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Clear search button functionality
+    const clearSearchButton = document.getElementById('clearSearchButton');
+    if (clearSearchButton) {
+        clearSearchButton.addEventListener('click', function() {
+            document.getElementById('searchQuery').value = '';
+            
+            // Hide results if any
+            const resultsTitle = document.getElementById('searchResultsTitle');
+            const searchResults = document.querySelector('.search-results');
+            const noResults = document.querySelector('.no-results');
+            
+            if (resultsTitle) resultsTitle.style.display = 'none';
+            if (searchResults) searchResults.style.display = 'none';
+            if (noResults) noResults.style.display = 'none';
+        });
+    }
+    
+    // Example query click functionality
+    const exampleQueries = document.querySelectorAll('.example-query');
+    exampleQueries.forEach(query => {
+        query.addEventListener('click', function() {
+            document.getElementById('searchQuery').value = this.textContent;
+        });
+    });
+    
+    // View email button functionality - redirect to view_email route
+    const viewEmailBtns = document.querySelectorAll('.view-email-btn');
+    viewEmailBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const emailId = this.getAttribute('data-id');
+            window.location.href = `/view_email/${emailId}`;
+        });
+    });
+    
+    // Reply email button functionality - redirect to reply_email route
+    const replyEmailBtns = document.querySelectorAll('.reply-email-btn');
+    replyEmailBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const emailId = this.getAttribute('data-id');
+            window.location.href = `/reply_email/${emailId}`;
+        });
+    });
+});
+
+</script>
+
+<style>
+    /* Search emails specific styling */
+    .search-emails-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+    }
+    
+    .search-form {
+        margin-top: 1.5rem;
+    }
+    
+    .search-input-container {
+        display: flex;
+        gap: 0.75rem;
+    }
+    
+    .search-input-container .form-input {
+        flex: 1;
+        padding: 0.875rem;
+        font-size: 1rem;
+        border: 2px solid var(--gray-300);
+    }
+    
+    .search-input-container .form-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    }
+    
+    .search-examples {
+        margin-top: 1.5rem;
+    }
+    
+    .search-examples h4 {
+        font-size: 0.875rem;
+        color: var(--gray-600);
+        margin-bottom: 0.75rem;
+    }
+    
+    .example-queries {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+    
+    .example-query {
+        background-color: var(--gray-100);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius);
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .example-query:hover {
+        background-color: var(--primary-light);
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: translateY(-2px);
+    }
+    
+    .search-result {
+        position: relative;
+    }
+    
+    .search-result-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        background-color: var(--gray-50);
+        border-top: 1px solid var(--gray-200);
+    }
+    
+    .no-results {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 3rem 0;
+    }
+    
+    .no-results-card {
+        text-align: center;
+        padding: 2rem;
+        background-color: white;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow);
+        max-width: 500px;
+    }
+    
+    .no-results-card i {
+        font-size: 3rem;
+        color: var(--gray-400);
+        margin-bottom: 1rem;
+    }
+    
+    .no-results-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+        color: var(--gray-700);
+    }
+    
+    .no-results-card p {
+        color: var(--gray-600);
+    }
+    
+    @media (max-width: 768px) {
+        .search-input-container {
+            flex-direction: column;
+        }
+        
+        .search-result-actions {
+            flex-direction: column;
+        }
+        
+        .search-result-actions .action-button {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}

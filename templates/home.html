@@ -1,0 +1,159 @@
+<!-- templates/home.html -->
+{% extends "base.html" %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content_actions %}
+<button class="action-button primary">
+    <i class="fas fa-sync"></i>
+    <span>Refresh</span>
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <div class="stat-icon incoming">
+                <i class="fas fa-inbox"></i>
+            </div>
+            <div class="stat-content">
+                <h3>157</h3>
+                <p>Total Emails</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon processed">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3>124</h3>
+                <p>Processed</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon urgent">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-content">
+                <h3>8</h3>
+                <p>Urgent</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon pending">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-content">
+                <h3>25</h3>
+                <p>Pending</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-row">
+        <div class="dashboard-card welcome-card">
+            <div class="card-header">
+                <h3>Welcome to Email Assistant</h3>
+            </div>
+            <div class="card-body">
+                <p>This tool helps you manage your Gmail inbox efficiently with AI-powered features:</p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Fetch Emails</h4>
+                            <p>Download and store emails locally for quick access</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Summarize Content</h4>
+                            <p>Get AI-generated summaries of email content</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-reply-all"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Smart Replies</h4>
+                            <p>Generate contextual responses to emails</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Urgency Detection</h4>
+                            <p>Identify time-sensitive emails and action items</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Natural Language Search</h4>
+                            <p>Find emails using conversational queries</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('fetch_emails') }}" class="button primary">
+                    <i class="fas fa-play"></i>
+                    <span>Get Started</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="dashboard-card recent-emails">
+            <div class="card-header">
+                <h3>Recent Activity</h3>
+                <a href="#" class="view-all">View All</a>
+            </div>
+            <div class="card-body">
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>New email from work@example.com</h4>
+                            <p>Subject: Project Update - Q2 Results</p>
+                            <span class="activity-time">2 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>3 emails summarized</h4>
+                            <p>Summary generation complete</p>
+                            <span class="activity-time">15 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Urgent email detected</h4>
+                            <p>From: manager@company.com</p>
+                            <span class="activity-time">1 hour ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">AI Email Assistant</h2>
+    <p class="page-description">Summarize and generate replies for your emails using AI</p>
+</div>
+
+<div class="action-container">
+    <form method="POST" action="/generate-replies" style="display: inline-block;">
+        <button type="submit" class="action-button primary">
+            <i class="fas fa-magic"></i> Generate Smart Replies
+        </button>
+    </form>
+    <form method="POST" action="/summarize-emails" style="display: inline-block; margin-left: 1rem;">
+        <button type="submit" class="action-button primary">
+            <i class="fas fa-magic"></i> Summarize Emails
+        </button>
+    </form>
+</div>
+
+{% if message %}
+<div class="message {% if 'Error' in message %}error{% else %}success{% endif %}">
+    <i class="fas fa-{% if 'Error' in message %}exclamation-circle{% else %}check-circle{% endif %}"></i>
+    {{ message }}
+</div>
+{% endif %}
+
+<h3 class="section-title">Emails</h3>
+
+<div class="email-list">
+    {% for email in emails %}
+    <div class="email-card">
+        <div class="email-header">
+            <div class="email-meta">
+                <div class="sender">{{ email.sender }}</div>
+                <div class="date">{{ email.date }}</div>
+            </div>
+            <div class="subject">{{ email.subject }}</div>
+        </div>
+        
+        <div class="email-preview">
+            <div class="preview-toggle" onclick="toggleEmailBody(this)">
+                <i class="fas fa-chevron-down"></i> Show email content
+            </div>
+            <div class="email-body" style="display: none;">
+                {{ email.body }}
+            </div>
+        </div>
+
+        <div class="summary-section" style="margin-top: 1rem;">
+            <h4>Email Summary:</h4>
+            <p>{{ email.summary or "No summary available. Click 'Summarize Emails'." }}</p>
+        </div>
+
+        <div class="replies-section">
+            <h4>Suggested Reply:</h4>
+            {% if email.replies %}
+                <div class="single-reply">
+                    <button class="reply-button" onclick="selectReply(this)">
+                        {{ email.replies }}
+                    </button>
+                </div>
+            {% else %}
+                <div class="no-replies">
+                    No smart reply available. Click "Generate Smart Replies".
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    function toggleEmailBody(element) {
+        const body = element.nextElementSibling;
+        const isHidden = body.style.display === 'none';
+        
+        body.style.display = isHidden ? 'block' : 'none';
+        element.innerHTML = isHidden ? 
+            '<i class="fas fa-chevron-up"></i> Hide email content' : 
+            '<i class="fas fa-chevron-down"></i> Show email content';
+    }
+
+    function selectReply(button) {
+        document.querySelectorAll('.reply-button').forEach(btn => {
+            btn.classList.remove('selected');
+        });
+        button.classList.add('selected');
+
+        navigator.clipboard.writeText(button.textContent)
+            .then(() => {
+                showToast('Reply copied to clipboard');
+            });
+    }
+
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 2000);
+        }, 100);
+    }
+</script>
+{% endblock %}

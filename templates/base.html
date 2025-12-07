@@ -1,0 +1,115 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-envelope-open-text"></i>
+            </div>
+            <h1>Email Assistant</h1>
+        </div>
+        <div class="header-right">
+            <div class="search-container">
+                <input type="text" placeholder="Search..." class="search-input">
+                <button class="search-button"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="notification-container">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+            </div>
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <p>MAIN MENU</p>
+            </div>
+            <div class="sidebar-links">
+                <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' else '' }}">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="{{ url_for('fetch_emails') }}" class="{{ 'active' if request.endpoint == 'fetch_emails' else '' }}">
+                    <i class="fas fa-download"></i>
+                    <span>Fetch Emails</span>
+                </a>
+                <a href="{{ url_for('combined_view') }}" class="{{ 'active' if request.endpoint == 'combined_view' else '' }}">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Assistant</span>
+                </a>
+                <a href="{{ url_for('summarize_emails') }}" class="{{ 'active' if request.endpoint == 'summarize_emails' else '' }}">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Summarize Emails</span>
+                </a>
+                <a href="{{ url_for('smart_replies') }}" class="{{ 'active' if request.endpoint == 'smart_replies' else '' }}">
+                    <i class="fas fa-reply-all"></i>
+                    <span>Smart Replies</span>
+                </a>
+                <a href="{{ url_for('detect_urgency') }}" class="{{ 'active' if request.endpoint == 'detect_urgency' else '' }}">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Urgency Detection</span>
+                </a>
+                <a href="search_emails" class="{{ 'active' if request.endpoint == 'search_emails' else '' }}">
+                    <i class="fas fa-search"></i>
+                    <span>Search Emails</span>
+                </a>
+            </div>
+            <div class="sidebar-footer">
+                <div class="storage-info">
+                    <p>Storage</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 70%;"></div>
+                    </div>
+                    <p class="storage-text">70% used</p>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <div class="content-header">
+                <h2 class="page-title">{% block page_title %}<!--Home-->{% endblock %}</h2>
+                <div class="content-actions">
+                    {% block content_actions %}{% endblock %}
+                </div>
+            </div>
+            <div class="content-body">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Add active class to current page
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const sidebarLinks = document.querySelectorAll('.sidebar a');
+            
+            sidebarLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

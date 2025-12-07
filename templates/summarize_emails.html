@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="content-header">
+    <h2 class="page-title">Summarize Emails</h2>
+</div>
+
+<div class="dashboard-card fetch-settings-card">
+    <div class="card-header">
+        <h3>Summarize with AI</h3>
+    </div>
+    <div class="card-body">
+        <form method="POST" class="fetch-form">
+            <div class="form-actions">
+                <button type="submit" class="action-button primary">
+                    <i class="fas fa-magic"></i> Summarize Emails
+                </button>
+            </div>
+        </form>
+
+        {% if message %}
+        <div class="message success">
+            <i class="fas fa-check-circle"></i>
+            {{ message }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="dashboard-card" style="margin-top: 2rem;">
+    <div class="card-header">
+        <h3>Summarized Emails</h3>
+    </div>
+    <div class="card-body">
+        {% if emails %}
+        <ul class="activity-list">
+            {% for email in emails %}
+            <li class="activity-item">
+                <div class="activity-icon">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+                <div class="activity-content">
+                    <h4><strong>Subject:</strong> {{ email.subject }}</h4>
+                    <p><strong>Summary:</strong> {{ email.summary or "No summary available." }}</p>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No summarized emails found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
