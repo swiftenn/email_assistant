@@ -1,0 +1,22 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Credentials (NEVER UPLOAD)
+credentials.json
+token.json
+
+# Databases
+*.db
+
+# Environment files
+.env
+.env.*
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE junk
+.vscode/
+.idea/
